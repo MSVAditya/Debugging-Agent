@@ -1,0 +1,151 @@
+AI DEBUGGER - TERMINAL COMMANDS
+=====================================
+
+BASIC SETUP:
+-----------
+# Navigate to the AI debugger directory
+cd /home/msv/DebuggingProject/backend/agent
+
+
+DEMO COMMANDS (Ready to run):
+=============================
+
+# Demo 2 - Valid Parentheses Bug
+python cli.py --question demos/python/demo2/question.txt --code demos/python/demo2/buggycode.py --tests demos/python/demo2/testcases.json --verbose
+
+# Demo 3 - Maximum Subarray Bug  
+python cli.py --question demos/python/demo3/question.txt --code demos/python/demo3/buggycode.py --tests demos/python/demo3/testcases.json --verbose
+
+# Demo 4 - Binary Search Bug (Infinite Loop)
+python cli.py --question demos/python/demo4/question.txt --code demos/python/demo4/buggycode.py --tests demos/python/demo4/testcases.json --verbose
+
+
+COMMAND OPTIONS:
+===============
+
+# Basic format
+python cli.py --question QUESTION_FILE.txt --code BUGGY_CODE.py --tests TEST_CASES.json --verbose
+
+# With Docker (recommended)
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose
+
+# Without Docker (faster testing)
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose --no-docker
+
+# More debugging attempts
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose --max-attempts 10
+
+# Different LLM provider
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose --llm gemini
+
+# Custom output directory
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose --output-dir my_fixes
+
+
+QUICK TEST COMMANDS:
+===================
+
+# Test Demo 2 (Valid Parentheses) - Should detect return type bug
+python cli.py -q demos/python/demo2/question.txt -c demos/python/demo2/buggycode.py -t demos/python/demo2/testcases.json -v
+
+# Test Demo 4 (Binary Search) - Should detect infinite loop  
+python cli.py -q demos/python/demo4/question.txt -c demos/python/demo4/buggycode.py -t demos/python/demo4/testcases.json -v
+
+# Test without Docker (faster)
+python cli.py -q demos/python/demo2/question.txt -c demos/python/demo2/buggycode.py -t demos/python/demo2/testcases.json -v --no-docker
+
+
+FILE STRUCTURE FOR YOUR OWN PROJECTS:
+=====================================
+
+Create these 3 files in your project directory:
+
+1. question.txt:
+   Problem: Your Problem Title
+   
+   Describe the bug you want to fix here.
+   Be specific about what the function should do.
+
+2. buggycode.py:
+   def your_function():
+       # Your buggy code here
+       pass
+   
+   if __name__ == "__main__":
+       import sys
+       # Command line argument handling
+       result = your_function()
+       print(result)
+
+3. testcases.json:
+   {
+     "question": "Your Problem",
+     "test_cases": [
+       {
+         "name": "test_case_1",
+         "input": "command_line_args",
+         "expected_output": "expected_result"
+       }
+     ]
+   }
+
+Then run:
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose
+
+
+COMMAND FLAGS REFERENCE:
+========================
+-q, --question    : Path to question.txt file (required)
+-c, --code        : Path to buggy code file (required) 
+-t, --tests       : Path to testcases.json file
+-v, --verbose     : Show detailed output
+--no-docker       : Skip Docker, use direct execution
+--max-attempts    : Maximum debugging attempts (default: 5)
+--llm             : LLM provider (groq/gemini, default: groq)
+--output-dir      : Output directory for fixed code
+--language        : Programming language (auto-detected)
+
+
+EXAMPLE WORKFLOW:
+================
+
+1. Copy and run a demo:
+   python cli.py --question demos/python/demo2/question.txt --code demos/python/demo2/buggycode.py --tests demos/python/demo2/testcases.json --verbose
+
+2. Check the output in terminal for:
+   - Initial Docker execution results
+   - AI analysis and error detection  
+   - Generated fix with explanation
+   - Test results comparison
+
+3. Find fixed code in:
+   output/fixed_Language.PYTHON/buggycode_fixed_TIMESTAMP.py
+
+
+TROUBLESHOOTING:
+===============
+
+If Docker fails:
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose --no-docker
+
+If debugging takes too long:
+python cli.py --question question.txt --code buggycode.py --tests testcases.json --verbose --max-attempts 2
+
+Check CLI help:
+python cli.py --help
+
+Test language support:
+python cli.py test-language python
+
+
+READY-TO-COPY COMMANDS:
+=======================
+
+# Copy this command to test Demo 2 (Valid Parentheses):
+cd /home/msv/DebuggingProject/backend/agent && python cli.py --question demos/python/demo2/question.txt --code demos/python/demo2/buggycode.py --tests demos/python/demo2/testcases.json --verbose
+
+# Copy this command to test Demo 4 (Binary Search):
+cd /home/msv/DebuggingProject/backend/agent && python cli.py --question demos/python/demo4/question.txt --code demos/python/demo4/buggycode.py --tests demos/python/demo4/testcases.json --verbose
+
+# Template for your own debugging:
+cd /home/msv/DebuggingProject/backend/agent && python cli.py --question YOUR_QUESTION.txt --code YOUR_BUGGY_CODE.py --tests YOUR_TESTS.json --verbose

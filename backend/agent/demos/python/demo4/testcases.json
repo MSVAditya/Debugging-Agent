@@ -1,0 +1,25 @@
+{
+  "question": "Binary Search",
+  "test_cases": [
+    {
+      "name": "test_found_target",
+      "input": "[-1,0,3,5,9,12] 9",
+      "expected_output": "4"
+    },
+    {
+      "name": "test_not_found",
+      "input": "[-1,0,3,5,9,12] 2",
+      "expected_output": "-1"
+    },
+    {
+      "name": "test_single_element_found",
+      "input": "[5] 5",
+      "expected_output": "0"
+    },
+    {
+      "name": "test_single_element_not_found",
+      "input": "[5] 3",
+      "expected_output": "-1"
+    }
+  ]
+}

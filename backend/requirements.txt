@@ -1,0 +1,24 @@
+# Web framework
+fastapi==0.115.0
+uvicorn==0.30.0
+
+# Authentication
+PyJWT==2.8.0
+bcrypt==4.2.0
+
+# Data validation
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# HTTP client (LLM API calls via raw requests)
+requests==2.31.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Docker execution (sandbox)
+docker==7.0.0
+
+# CLI interface (terminal agent)
+click==8.1.0
+rich==13.0.0

@@ -1,0 +1,80 @@
+================================================================================
+                        DebugMentor - Technology Stack
+================================================================================
+
+LANGUAGES
+--------------------------------------------------------------------------------
+Language            Version                  Role
+---------           ---------                ---------
+Python              3.10+ (sandbox: 3.11)   Backend, AI pipeline, CLI
+JavaScript (JSX)    ES2020+                  Frontend SPA
+SQL                 SQLite dialect           Database queries (raw, no ORM)
+Bash                --                       Shell scripts for orchestration
+
+FRONTEND
+--------------------------------------------------------------------------------
+Technology          Version                  Purpose
+---------           ---------                ---------
+React               ^19.2.0                  UI framework
+ReactDOM            ^19.2.0                  DOM rendering
+Vite                ^5.4.21                  Build tool & dev server
+CodeMirror 6        ^6.0.2                   In-browser code editor
+ESLint              ^9.39.1                  Linting
+
+BACKEND
+--------------------------------------------------------------------------------
+Technology          Version                  Purpose
+---------           ---------                ---------
+FastAPI             0.115.0                  REST API framework
+Uvicorn             0.30.0                   ASGI server
+Pydantic            2.5.0                    Data validation
+PyJWT               2.8.0                    JWT authentication (HS256)
+bcrypt              4.2.0                    Password hashing
+Click               8.1.0                    CLI framework
+Rich                13.0.0                   Terminal formatting
+
+DATABASE
+--------------------------------------------------------------------------------
+Component           Details
+---------           ---------
+Engine              SQLite (built-in sqlite3)
+Journal Mode        WAL
+ORM                 None (raw parameterized SQL)
+
+AI / LLM INTEGRATION
+--------------------------------------------------------------------------------
+Provider            Model                    Role
+---------           ---------                ---------
+Groq                llama-3.3-70b-versatile  Primary LLM
+Google Gemini       gemini-2.5-flash         Fallback
+NVIDIA              moonshotai/kimi-k2.5     Fallback
+
+CODE EXECUTION & SANDBOXING
+--------------------------------------------------------------------------------
+Component           Details
+---------           ---------
+Runtime             Docker (Python SDK 7.0.0)
+Python sandbox      python:3.11-slim
+Java sandbox        Ubuntu 22.04 + OpenJDK 17
+C/C++ sandbox       Ubuntu 22.04 + GCC/Clang/CMake
+Limits              512 MB memory, 1.5 CPU, 60s timeout
+Supported langs     Python, Java, C, C++
+
+AUTH & SECURITY
+--------------------------------------------------------------------------------
+Component           Technology
+---------           ---------
+Tokens              JWT (HS256, 24h expiry)
+Passwords           bcrypt (12 rounds)
+Authorization       Role-based (student/instructor)
+
+DEVOPS
+--------------------------------------------------------------------------------
+Tool                Purpose
+---------           ---------
+start_all.sh        Starts backend + frontend
+stop_all.sh         Stops all services
+Docker build scripts Builds sandbox images
+CI/CD               None (manual deployment)
+
+================================================================================
